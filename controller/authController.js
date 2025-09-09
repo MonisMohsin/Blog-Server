@@ -49,9 +49,11 @@ class AuthController {
           );
           if (isPasswordMatch) {
             // generate token
-            const token = jwt.sign({ userID: isEmail._id }, "pleaseSubscribe", {
-              expiresIn: "2d",
-            });
+            const token = jwt.sign(
+              { userID: isEmail._id },
+              process.env.JWT_SECRET, // from .env
+              { expiresIn: process.env.JWT_EXPIRES_IN }
+            );
 
             return res.status(200).json({
               message: "Login Successfully",
