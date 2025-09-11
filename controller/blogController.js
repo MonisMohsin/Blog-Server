@@ -4,7 +4,7 @@ class BlogController {
   static getAllBlogs = async (req, res) => {
     try {
       const fetcchAllBlogs = await blogModel.find({ user: req.user._id });
-      return res.status(200).json(fetcchAllBlogs);
+      return res.status(200).json({ blogs: fetcchAllBlogs });
     } catch (error) {
       return res.status(400).json({ message: error.message });
     }
@@ -17,8 +17,8 @@ class BlogController {
           title: title,
           category: category,
           description: description,
-          thumbnail: req.file.filename,
-          user: req.user_id,
+          thumbnail: `upload/${req.file.filename}`,
+          user: req.user._id,
         });
         const savedBlog = await addBlog.save();
         if (savedBlog) {
